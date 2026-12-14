@@ -1,0 +1,249 @@
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --border-hover: #cbd5e1;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-ring: rgba(79, 70, 229, 0.18);
+  --bullet-border: #cbd5e1;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-hover: #1e293b;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #1f2937;
+    --border-hover: #334155;
+    --accent: #6366f1;
+    --accent-hover: #818cf8;
+    --accent-ring: rgba(99, 102, 241, 0.28);
+    --bullet-border: #475569;
+    --danger: #f87171;
+    --danger-bg: rgba(239, 68, 68, 0.12);
+    --danger-border: rgba(248, 113, 113, 0.35);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 28px -4px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(2rem, 6vh, 4.5rem) 1.25rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.1) 0%, transparent 55%),
+    var(--bg);
+  display: grid;
+  grid-template-columns: minmax(0, 400px) auto;
+  align-content: start;
+  justify-content: center;
+  gap: 1rem 0.625rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Title generated via CSS so the existing HTML structure stays untouched */
+body::before {
+  content: "Todo App";
+  grid-column: 1 / -1;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+#TODO {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#TODO::placeholder {
+  color: var(--text-muted);
+}
+
+#TODO:hover {
+  border-color: var(--border-hover);
+}
+
+#TODO:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-ring), var(--shadow-sm);
+}
+
+#create {
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--accent);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+#create:hover {
+  background-color: var(--accent-hover);
+}
+
+#create:active {
+  transform: translateY(1px);
+}
+
+#create:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--accent-ring), var(--shadow-sm);
+}
+
+#container {
+  grid-column: 1 / -1;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 0.625rem;
+  min-height: 5.5rem;
+}
+
+#podo {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Uses :not(:has(li)) because the empty <ul> contains whitespace in HTML */
+#podo:not(:has(li))::before {
+  content: "No tasks yet. Enter a task above to get started.";
+  display: block;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+#podo li {
+  position: relative;
+  padding: 0.75rem 2.5rem 0.75rem 2.375rem;
+  min-height: 2.75rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--text);
+  background-color: var(--surface-hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  animation: taskIn 0.18s ease-out;
+}
+
+#podo li::before {
+  content: "";
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--bullet-border);
+  border-radius: 50%;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+#podo li::after {
+  content: "×";
+  position: absolute;
+  right: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--text-muted);
+  opacity: 0.5;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+#podo li:hover {
+  background-color: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+#podo li:hover::before {
+  border-color: var(--danger);
+  background-color: var(--danger-border);
+}
+
+#podo li:hover::after {
+  color: var(--danger);
+  opacity: 1;
+}
+
+@keyframes taskIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 360px) {
+  body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #TODO,
+  #create,
+  #podo li,
+  #podo li::before,
+  #podo li::after {
+    transition: none;
+    animation: none;
+  }
+}
